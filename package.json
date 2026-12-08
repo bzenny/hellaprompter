@@ -1,0 +1,27 @@
+{
+  "name": "hellaprompter",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Context, Eval & Customized Looping Studio for modern AI workflows (System Prompts, SKILL.md, ICM CONTEXT.md, JSON Schemas, BYOK Gemini 4 Evals & Colab Export).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^3.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.4"
+  }
+}

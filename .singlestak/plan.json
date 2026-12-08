@@ -1,15 +1,15 @@
 {
-  "authority_ref": "mastersys:PROJECTS/hellaprompter:D-004",
+  "authority_ref": "mastersys:PROJECTS/hellaprompter:D-006",
   "engines": [
     {
-      "authority_ref": "mastersys:PROJECTS/hellaprompter:D-004",
+      "authority_ref": "mastersys:PROJECTS/hellaprompter:D-006",
       "capabilities": [
         "filesystem",
-        "python-unittest"
+        "node-vitest-runtime"
       ],
       "dependencies": [],
       "id": "E-R1",
-      "objective": "10-principle HellaPrompter prompt auditor and structured prompt composer working 100% offline with zero API keys.",
+      "objective": "Canonical StudioAsset schema supporting 4 modern AI asset modes (System Prompt, SKILL.md, ICM CONTEXT.md, JSON Schema), starter presets, and localStorage/JSON workspace persistence.",
       "outputs": [
         "work/R1.md"
       ],
@@ -18,19 +18,18 @@
         "R1"
       ],
       "tests": [
-        "auditing weak and strong prompts scores all 10 principles, flags negative-framing patterns, and returns actionable suggestions",
-        "composing a structured prompt from persona, context, steps, examples, and output format produces a clean reusable prompt"
+        "creating, cloning, saving, reloading, and JSON round-tripping StudioAssets across all 4 asset modes preserves valid structure and test cases"
       ]
     },
     {
-      "authority_ref": "mastersys:PROJECTS/hellaprompter:D-004",
+      "authority_ref": "mastersys:PROJECTS/hellaprompter:D-006",
       "capabilities": [
         "filesystem",
-        "python-unittest"
+        "node-vitest-runtime"
       ],
       "dependencies": [],
       "id": "E-R2",
-      "objective": "Gemini Interactions API wrapper (google-genai client.interactions.create, default gemini-4-hydrogen) for prompt rewriting and A/B comparison plus AI Studio bundle export.",
+      "objective": "8-rule 2026 Context-Engineering Linter running 100% offline: scope/token discipline, instruction/data separation, uncertainty policy, verifiable output contract, positive framing, legacy CoT bloat, deprecated models, and secret leak detection.",
       "outputs": [
         "work/R2.md"
       ],
@@ -39,19 +38,18 @@
         "R2"
       ],
       "tests": [
-        "rewriting and comparing prompts invoke client.interactions.create with current Gemini 4 model and system_instruction and return structured results",
-        "exporting an AI Studio prompt bundle produces a valid system instruction and user prompt template without hardcoded secrets"
+        "linting weak, legacy, secret-leaking, and context-engineered assets produces exact 8-rule diagnostics and 0-100 scores"
       ]
     },
     {
-      "authority_ref": "mastersys:PROJECTS/hellaprompter:D-004",
+      "authority_ref": "mastersys:PROJECTS/hellaprompter:D-006",
       "capabilities": [
         "filesystem",
-        "python-unittest"
+        "node-vitest-runtime"
       ],
       "dependencies": [],
       "id": "E-R3",
-      "objective": "Shareable Google Colab notebook (nbformat 4) with Open-in-Colab badge, Colab Secrets lookup, offline auditor cell, composer cell, and Gemini Interactions API rewriter cell.",
+      "objective": "5 one-click ecosystem exporters: SKILL.md, ICM CONTEXT.md, Google AI Studio Bundle, JSON Schema, and runnable nbformat 4 Google Colab Eval + Loop .ipynb notebook.",
       "outputs": [
         "work/R3.md"
       ],
@@ -60,18 +58,63 @@
         "R3"
       ],
       "tests": [
-        "notebook JSON parses as valid nbformat 4, every Python code cell passes AST syntax check, and zero hardcoded API keys or legacy deprecated SDKs exist"
+        "all 5 exporters generate valid outputs and the exported Colab .ipynb parses as valid nbformat 4 JSON with zero hardcoded secrets or deprecated SDKs"
+      ]
+    },
+    {
+      "authority_ref": "mastersys:PROJECTS/hellaprompter:D-006",
+      "capabilities": [
+        "filesystem",
+        "node-vitest-runtime"
+      ],
+      "dependencies": [],
+      "id": "E-R4",
+      "objective": "Deterministic assertion engine and BYOK @google/genai Interactions API Eval & Bounded Custom Looping Engine (Output Repair Loop, Eval-Driven Prompt Optimizer Loop, Custom Multi-Stage Pipeline Loop) with maxIterations cap, early-stop on pass, abort support, and iteration trace.",
+      "outputs": [
+        "work/R4.md"
+      ],
+      "prompt_path": "engines/E-R4.md",
+      "requirements": [
+        "R4"
+      ],
+      "tests": [
+        "deterministic assertions and side-by-side model eval runner score outputs accurately using injected Interactions API client",
+        "all 3 bounded custom loops (output repair, prompt optimizer, multi-stage pipeline) enforce maxIterations, stop early on pass, support abort, and record full iteration traces"
+      ]
+    },
+    {
+      "authority_ref": "mastersys:PROJECTS/hellaprompter:D-006",
+      "capabilities": [
+        "filesystem",
+        "node-vitest-runtime",
+        "vite-build-runtime"
+      ],
+      "dependencies": [],
+      "id": "E-R5",
+      "objective": "Vite + React 19 + TypeScript dual-depth Context, Eval & Looping Studio UI with dark/light theme, live linter, export panel, BYOK eval matrix, custom loop runner, and GitHub Pages build/deploy config.",
+      "outputs": [
+        "work/R5.md"
+      ],
+      "prompt_path": "engines/E-R5.md",
+      "requirements": [
+        "R5"
+      ],
+      "tests": [
+        "TypeScript strict check (tsc --noEmit) and production Vite build (vite build) succeed with zero errors and produce static GitHub Pages bundle"
       ]
     }
   ],
   "requirements": [
     "R1",
     "R2",
-    "R3"
+    "R3",
+    "R4",
+    "R5"
   ],
   "verified_capabilities": [
     "filesystem",
-    "python-unittest"
+    "node-vitest-runtime",
+    "vite-build-runtime"
   ],
   "version": "0.2"
 }

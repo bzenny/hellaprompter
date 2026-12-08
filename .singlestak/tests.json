@@ -1,7 +1,8 @@
 {
-  "T-R1-1": "auditing weak and strong prompts scores all 10 principles, flags negative-framing patterns, and returns actionable suggestions",
-  "T-R1-2": "composing a structured prompt from persona, context, steps, examples, and output format produces a clean reusable prompt",
-  "T-R2-1": "rewriting and comparing prompts invoke client.interactions.create with current Gemini 4 model and system_instruction and return structured results",
-  "T-R2-2": "exporting an AI Studio prompt bundle produces a valid system instruction and user prompt template without hardcoded secrets",
-  "T-R3-1": "notebook JSON parses as valid nbformat 4, every Python code cell passes AST syntax check, and zero hardcoded API keys or legacy deprecated SDKs exist"
+  "T-R1-1": "creating, cloning, saving, reloading, and JSON round-tripping StudioAssets across all 4 asset modes preserves valid structure and test cases",
+  "T-R2-1": "linting weak, legacy, secret-leaking, and context-engineered assets produces exact 8-rule diagnostics and 0-100 scores",
+  "T-R3-1": "all 5 exporters generate valid outputs and the exported Colab .ipynb parses as valid nbformat 4 JSON with zero hardcoded secrets or deprecated SDKs",
+  "T-R4-1": "deterministic assertions and side-by-side model eval runner score outputs accurately using injected Interactions API client",
+  "T-R4-2": "all 3 bounded custom loops (output repair, prompt optimizer, multi-stage pipeline) enforce maxIterations, stop early on pass, support abort, and record full iteration traces",
+  "T-R5-1": "TypeScript strict check (tsc --noEmit) and production Vite build (vite build) succeed with zero errors and produce static GitHub Pages bundle"
 }

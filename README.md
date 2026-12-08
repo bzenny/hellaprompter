@@ -1,31 +1,34 @@
-# HellaPrompter — Interactive Prompt Workbench
+# HellaPrompter — Context, Eval & Looping Studio (`v0.2`)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bzenny/hellaprompter/blob/main/notebooks/hellaprompter_workbench.ipynb)
+A modern, browser-native **Context Engineering, Eval & Customized Looping Studio** built with **Vite + React 19 + TypeScript** and the official **`@google/genai` (>= 3.5.0)** Interactions API.
 
-Turn rough ideas into sharp, positively framed, testable prompts using Thomas Hogan's **10 HellaPrompter Principles** — offline in Python, interactively in **Google Colab**, or directly in **Google AI Studio** with the **Gemini Interactions API** (`google-genai` >= 3.5.0).
+> Looking for the original `v0.1.0` Python/Colab 10-principle baseline? It is permanently preserved at Git tag [`v0.1.0`](https://github.com/bzenny/hellaprompter/releases/tag/v0.1.0).
 
-## Features
-- **10-Principle Offline Prompt Auditor (`audit_prompt`):** Instant `0–100` score, negative-framing detector (`don't`, `avoid`, `never`), and principle-by-principle upgrade cues — zero API key required.
-- **Structured Prompt Composer (`compose_prompt`):** Builds reusable prompts with role/persona, context/data, step-by-step reasoning, examples, output format, tone, and assumption checks.
-- **Gemini 4 Rewriter & A/B Comparator (`rewrite_with_gemini`, `compare_prompts_with_gemini`):** Calls `client.interactions.create(model="gemini-4-hydrogen", ...)` via the official `google-genai` SDK using `GEMINI_API_KEY` from **Colab Secrets** or your environment.
-- **Google AI Studio Ready:** Includes [prompts/system-rewriter.md](./prompts/system-rewriter.md) and `export_aistudio_bundle()` for instant AI Studio use.
+## What's Inside (`v0.2`)
+- **4 Modern Context Authoring Modes:**
+  1. **System Prompt / AI Studio Spec**
+  2. **Agent Skill (`SKILL.md`)** with YAML frontmatter (Antigravity / Claude ready)
+  3. **ICM Stage Contract (`CONTEXT.md`)** (`Inputs · Process · Outputs · Checkpoint · Audit`)
+  4. **Structured Output Schema** (Draft 2020-12 JSON Schema builder)
+- **8-Rule 2026 Context-Engineering Linter (100% offline):** checks scope & token discipline, instruction/data separation, hard limits & uncertainty policy, verifiable output contracts, positive framing, legacy CoT bloat, deprecated models, and accidental secret leaks.
+- **Bounded Custom Looping & Eval Engine (BYOK Gemini 4):**
+  - **Side-by-side Eval Matrix:** test cases + deterministic assertions (`contains`, `not_contains`, `regex`, `valid_json`, `word_count_range`) across `gemini-4-hydrogen`, `gemini-4-argon`, `gemini-4-neon`, and `gemini-3.5-flash-lite`.
+  - **Output Repair Loop:** generate → evaluate → feed *only* failed checks back → stop immediately on pass (hard `1–5` iteration cap + Abort).
+  - **Eval-Driven Prompt Optimizer Loop:** diagnose failures → propose targeted prompt revision → re-eval → keep only regressions-free improvements with before/after delta.
+  - **Custom Multi-Stage Pipeline Loop (ICM-style):** chain 2–4 scoped stages with per-stage models and optional pass/fail gates.
+- **5 One-Click Exporters:** `SKILL.md`, ICM `CONTEXT.md`, Google AI Studio Bundle, JSON Schema, and a runnable **Google Colab Eval + Loop `.ipynb` notebook**.
 
 ## Quick Start
 
-### Option 1: Open in Google Colab (One Click)
-Click the **Open In Colab** badge above. Cells 1–3 work with zero keys; add `GEMINI_API_KEY` to Colab Secrets to run live Gemini 4 rewrites and A/B comparisons.
-
-### Option 2: Run Locally
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+npm install
+npm test        # Vitest suite
+npm run build   # TypeScript strict check + Vite production bundle
+npm run dev     # Local dev server
 ```
 
-To use live Gemini calls locally:
-```bash
-pip install -U google-genai
-export GEMINI_API_KEY="your-key"
-```
+## Privacy & Security
+Your `GEMINI_API_KEY` stays strictly in browser `sessionStorage` and calls Google's Gemini API directly from your browser — zero third-party backend servers.
 
 ## License
-
 Apache-2.0 — see [LICENSE](./LICENSE).

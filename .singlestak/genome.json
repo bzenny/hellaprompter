@@ -1,44 +1,93 @@
 {
   "change_history": [
     "initial: genome created from intent",
-    "r2-20261208T085553Z-17f54dad25bb: HellaPrompter v0.1.0 (Pilot 2, T2 Colab + Gemini Interactions API workbench): 3 modules, 5/5 tests pass."
+    "r2-20261208T091119Z-6159ee67d612: HellaPrompter v0.2.0-alpha (Vite + React 19 + TypeScript Context, Eval & Looping Studio): 5 modules, 5/5 Vitest pass, tsc 0 errors, vite build ok."
   ],
-  "checkpoint": "r2-20261208T085553Z-17f54dad25bb",
+  "checkpoint": "r2-20261208T091119Z-6159ee67d612",
   "decisions": [],
   "dependencies": [],
   "hashes": [
     {
-      "path": "notebooks/hellaprompter_workbench.ipynb",
-      "sha256": "61927f92db682d981dd70f690fdaecb234d13d3d23874364548e9ed37ebdf3dd"
+      "path": "index.html",
+      "sha256": "0a96f8907176a21e1443540b44178345a63d73b78b814298702239a8e2153111"
     },
     {
-      "path": "prompts/system-rewriter.md",
-      "sha256": "1e77b65382f9e9b7bfe535906a207896adc24d8723005be630dbcac723372c60"
+      "path": "src/App.tsx",
+      "sha256": "32d9ca3385888b95d12528ca8483b31a6f904d20664f1907a06eef7735e55c9e"
     },
     {
-      "path": "src/hellaprompter/__init__.py",
-      "sha256": "917102f1cbe0a6a8d8060fb98130f97104b4a0247e02630b6d5a42746a4f415c"
+      "path": "src/components/EditorPane.tsx",
+      "sha256": "a9f9b2f2b9e9245907fd4deb126dc24e8a49adf48f7fd71453a58437d5b6100e"
     },
     {
-      "path": "src/hellaprompter/principles.py",
-      "sha256": "a73fecaa7226be2858a6aefceec077ccb03b6f6c510ad89a816cd51b6afdb772"
+      "path": "src/components/EvalPanel.tsx",
+      "sha256": "dfe4ddd175bb6cac8fd9ec7f07ee1d7206781edd799492e25fcefee01a6745db"
     },
     {
-      "path": "src/hellaprompter/workbench.py",
-      "sha256": "515897f0d05de938466c1199c32ccaf4cced1fb79b6e4fdf23cd7ed4e0e58ee9"
+      "path": "src/components/ExportPanel.tsx",
+      "sha256": "122a2962158675959e9b5bfab0e2715c496d279632890249dee6fc0989e96109"
+    },
+    {
+      "path": "src/components/LinterPanel.tsx",
+      "sha256": "072ca0c8e8e163f9fb5c543ad2bd1957c7b4f6dbb3d26a048ebb8b405961fcbf"
+    },
+    {
+      "path": "src/components/LoopPanel.tsx",
+      "sha256": "92fbfe3087ee48f310d1a7f1d1f90a9821f45c02c0dbc145f7eec03875be1f98"
+    },
+    {
+      "path": "src/components/Sidebar.tsx",
+      "sha256": "a377a62ca0d58039410f262a1df71b57250daab86313a725435bfcfa7d9a1952"
+    },
+    {
+      "path": "src/core/eval.ts",
+      "sha256": "a6d6a2a94d6abcf53aec77c9d1e8c2f9e24749f7a9ce720660bff0dc780a07bd"
+    },
+    {
+      "path": "src/core/exporters.ts",
+      "sha256": "dec908ccff42ef48c9002afd597baea29182b70869eb7e61e0ef44febce991ff"
+    },
+    {
+      "path": "src/core/linter.ts",
+      "sha256": "f8bb28af2bbd3834131f7d145762db34ac91d08a61a60611332b3c7d70befc59"
+    },
+    {
+      "path": "src/core/loops.ts",
+      "sha256": "18b8a491464f500de09fe5872e35d6588cc2f8b394bf71c62f4890f804db469e"
+    },
+    {
+      "path": "src/core/presets.ts",
+      "sha256": "f64336d98a817f942480a50b8c982b96f85864f5e1e37211496e2f9a7367091d"
+    },
+    {
+      "path": "src/core/storage.ts",
+      "sha256": "579f9cdd1f89f997aab29d3f0a61dc493b3e8c56ddeaf88300fa30b5d291e750"
+    },
+    {
+      "path": "src/core/types.ts",
+      "sha256": "fe8c59d21d080d103497baae82a878fe78bcb99e1efd1c4e7baf737dfad523c5"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "6c8cf59902d06f430db33483656a9301aa952c12ddb9b6681ff71d35f601bb83"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "69efc43dc932a50e78bd7da86abcfbe23052a3df0c3106f2e78f9a401a9462c4"
     }
   ],
   "modules": [
     {
       "dependencies": [],
-      "id": "M-principles",
+      "id": "M-schema",
       "invariants": [
-        "Zero external dependencies; runs 100% offline",
-        "All 10 HellaPrompter principles scored deterministically 0..100"
+        "Supports all 4 AssetMode values with starter presets",
+        "Clamps loop maxIterations strictly to 1..5"
       ],
       "paths": [
-        "src/hellaprompter/__init__.py",
-        "src/hellaprompter/principles.py"
+        "src/core/types.ts",
+        "src/core/presets.ts",
+        "src/core/storage.ts"
       ],
       "requirements": [
         "R1"
@@ -46,15 +95,15 @@
     },
     {
       "dependencies": [
-        "M-principles"
+        "M-schema"
       ],
-      "id": "M-workbench",
+      "id": "M-linter",
       "invariants": [
-        "Uses current google-genai Interactions API with gemini-4-hydrogen default",
-        "Never hardcodes API keys; reads Colab Secrets or GEMINI_API_KEY env var"
+        "8 deterministic rules run 100% offline",
+        "Secret or deprecated model triggers critical blocker cap"
       ],
       "paths": [
-        "src/hellaprompter/workbench.py"
+        "src/core/linter.ts"
       ],
       "requirements": [
         "R2"
@@ -62,20 +111,64 @@
     },
     {
       "dependencies": [
-        "M-principles",
-        "M-workbench"
+        "M-schema"
       ],
-      "id": "M-notebook",
+      "id": "M-exporters",
       "invariants": [
-        "Valid nbformat 4 JSON with valid Python AST in every code cell",
-        "Zero hardcoded API keys or deprecated SDK/model references"
+        "Generates valid nbformat 4 Colab .ipynb without hardcoded secrets or deprecated SDKs",
+        "Produces valid SKILL.md frontmatter and ICM CONTEXT.md stage headings"
       ],
       "paths": [
-        "notebooks/hellaprompter_workbench.ipynb",
-        "prompts/system-rewriter.md"
+        "src/core/exporters.ts"
       ],
       "requirements": [
         "R3"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-schema",
+        "M-exporters"
+      ],
+      "id": "M-eval",
+      "invariants": [
+        "Uses current @google/genai Interactions API with injectable client for tests",
+        "All 3 custom loops enforce maxIterations cap, early-stop on pass, and AbortSignal"
+      ],
+      "paths": [
+        "src/core/eval.ts",
+        "src/core/loops.ts"
+      ],
+      "requirements": [
+        "R4"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-schema",
+        "M-linter",
+        "M-exporters",
+        "M-eval"
+      ],
+      "id": "M-ui",
+      "invariants": [
+        "Strict TypeScript compiles cleanly and Vite builds static GitHub Pages bundle",
+        "BYOK API key stays in browser sessionStorage only"
+      ],
+      "paths": [
+        "index.html",
+        "src/main.tsx",
+        "src/App.tsx",
+        "src/styles.css",
+        "src/components/Sidebar.tsx",
+        "src/components/EditorPane.tsx",
+        "src/components/LinterPanel.tsx",
+        "src/components/ExportPanel.tsx",
+        "src/components/EvalPanel.tsx",
+        "src/components/LoopPanel.tsx"
+      ],
+      "requirements": [
+        "R5"
       ]
     }
   ],
@@ -83,29 +176,44 @@
   "product_id": "hellaprompter",
   "requirements": [
     {
-      "description": "10-principle HellaPrompter prompt auditor and structured prompt composer working 100% offline with zero API keys.",
+      "description": "Canonical StudioAsset schema supporting 4 modern AI asset modes (System Prompt, SKILL.md, ICM CONTEXT.md, JSON Schema), starter presets, and localStorage/JSON workspace persistence.",
       "id": "R1",
       "mandatory": true,
       "tests": [
-        "T-R1-1",
-        "T-R1-2"
+        "T-R1-1"
       ]
     },
     {
-      "description": "Gemini Interactions API wrapper (google-genai client.interactions.create, default gemini-4-hydrogen) for prompt rewriting and A/B comparison plus AI Studio bundle export.",
+      "description": "8-rule 2026 Context-Engineering Linter running 100% offline: scope/token discipline, instruction/data separation, uncertainty policy, verifiable output contract, positive framing, legacy CoT bloat, deprecated models, and secret leak detection.",
       "id": "R2",
       "mandatory": true,
       "tests": [
-        "T-R2-1",
-        "T-R2-2"
+        "T-R2-1"
       ]
     },
     {
-      "description": "Shareable Google Colab notebook (nbformat 4) with Open-in-Colab badge, Colab Secrets lookup, offline auditor cell, composer cell, and Gemini Interactions API rewriter cell.",
+      "description": "5 one-click ecosystem exporters: SKILL.md, ICM CONTEXT.md, Google AI Studio Bundle, JSON Schema, and runnable nbformat 4 Google Colab Eval + Loop .ipynb notebook.",
       "id": "R3",
       "mandatory": true,
       "tests": [
         "T-R3-1"
+      ]
+    },
+    {
+      "description": "Deterministic assertion engine and BYOK @google/genai Interactions API Eval & Bounded Custom Looping Engine (Output Repair Loop, Eval-Driven Prompt Optimizer Loop, Custom Multi-Stage Pipeline Loop) with maxIterations cap, early-stop on pass, abort support, and iteration trace.",
+      "id": "R4",
+      "mandatory": true,
+      "tests": [
+        "T-R4-1",
+        "T-R4-2"
+      ]
+    },
+    {
+      "description": "Vite + React 19 + TypeScript dual-depth Context, Eval & Looping Studio UI with dark/light theme, live linter, export panel, BYOK eval matrix, custom loop runner, and GitHub Pages build/deploy config.",
+      "id": "R5",
+      "mandatory": true,
+      "tests": [
+        "T-R5-1"
       ]
     }
   ],
@@ -113,37 +221,44 @@
   "tests": [
     {
       "evidence": [
-        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R1_1_audit_weak_and_strong_prompts"
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R1-1: StudioAsset schema, starter presets, localStorage, and JSON round-trip across all 4 modes (3ms)"
       ],
       "id": "T-R1-1",
       "status": "passed"
     },
     {
       "evidence": [
-        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R1_2_compose_structured_prompt"
-      ],
-      "id": "T-R1-2",
-      "status": "passed"
-    },
-    {
-      "evidence": [
-        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R2_1_gemini_interactions_rewrite_and_compare"
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R2-1: 8-rule 2026 Context-Engineering Linter scores strong, weak, legacy, and secret-leaking assets (1ms)"
       ],
       "id": "T-R2-1",
       "status": "passed"
     },
     {
       "evidence": [
-        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R2_2_aistudio_bundle_export_no_secrets"
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R3-1: all 5 exporters generate valid outputs and Colab .ipynb parses as valid nbformat 4 without secrets (2ms)"
       ],
-      "id": "T-R2-2",
+      "id": "T-R3-1",
       "status": "passed"
     },
     {
       "evidence": [
-        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R3_1_colab_notebook_valid_nbformat_ast_and_hygiene"
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R4-1: deterministic assertions and side-by-side model eval matrix score accurately (1ms)"
       ],
-      "id": "T-R3-1",
+      "id": "T-R4-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R4-2: all 3 bounded custom loops enforce maxIterations, early-stop on pass, abort, and trace (2ms)"
+      ],
+      "id": "T-R4-2",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "npm --prefix /home/thomas/dev/hellaprompter run build -> tsc --noEmit (0 errors) + vite build (50 modules transformed, built dist/index.html + assets in 1.32s)"
+      ],
+      "id": "T-R5-1",
       "status": "passed"
     }
   ],

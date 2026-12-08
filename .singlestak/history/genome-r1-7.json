@@ -1,0 +1,194 @@
+{
+  "change_history": [
+    "initial: genome created from intent"
+  ],
+  "checkpoint": "initial",
+  "decisions": [],
+  "dependencies": [],
+  "modules": [
+    {
+      "dependencies": [],
+      "id": "M-schema",
+      "invariants": [
+        "Supports all 4 AssetMode values with starter presets",
+        "Clamps loop maxIterations strictly to 1..5"
+      ],
+      "paths": [
+        "src/core/types.ts",
+        "src/core/presets.ts",
+        "src/core/storage.ts"
+      ],
+      "requirements": [
+        "R1"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-schema"
+      ],
+      "id": "M-linter",
+      "invariants": [
+        "8 deterministic rules run 100% offline",
+        "Secret or deprecated model triggers critical blocker cap"
+      ],
+      "paths": [
+        "src/core/linter.ts"
+      ],
+      "requirements": [
+        "R2"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-schema"
+      ],
+      "id": "M-exporters",
+      "invariants": [
+        "Generates valid nbformat 4 Colab .ipynb without hardcoded secrets or deprecated SDKs",
+        "Produces valid SKILL.md frontmatter and ICM CONTEXT.md stage headings"
+      ],
+      "paths": [
+        "src/core/exporters.ts"
+      ],
+      "requirements": [
+        "R3"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-schema",
+        "M-exporters"
+      ],
+      "id": "M-eval",
+      "invariants": [
+        "Uses current @google/genai Interactions API with injectable client for tests",
+        "All 3 custom loops enforce maxIterations cap, early-stop on pass, and AbortSignal"
+      ],
+      "paths": [
+        "src/core/eval.ts",
+        "src/core/loops.ts"
+      ],
+      "requirements": [
+        "R4"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-schema",
+        "M-linter",
+        "M-exporters",
+        "M-eval"
+      ],
+      "id": "M-ui",
+      "invariants": [
+        "Strict TypeScript compiles cleanly and Vite builds static GitHub Pages bundle",
+        "BYOK API key stays in browser sessionStorage only"
+      ],
+      "paths": [
+        "index.html",
+        "src/main.tsx",
+        "src/App.tsx",
+        "src/styles.css",
+        "src/components/Sidebar.tsx",
+        "src/components/EditorPane.tsx",
+        "src/components/LinterPanel.tsx",
+        "src/components/ExportPanel.tsx",
+        "src/components/EvalPanel.tsx",
+        "src/components/LoopPanel.tsx"
+      ],
+      "requirements": [
+        "R5"
+      ]
+    }
+  ],
+  "product_id": "hellaprompter",
+  "requirements": [
+    {
+      "description": "Canonical StudioAsset schema supporting 4 modern AI asset modes (System Prompt, SKILL.md, ICM CONTEXT.md, JSON Schema), starter presets, and localStorage/JSON workspace persistence.",
+      "id": "R1",
+      "mandatory": true,
+      "tests": [
+        "T-R1-1"
+      ]
+    },
+    {
+      "description": "8-rule 2026 Context-Engineering Linter running 100% offline: scope/token discipline, instruction/data separation, uncertainty policy, verifiable output contract, positive framing, legacy CoT bloat, deprecated models, and secret leak detection.",
+      "id": "R2",
+      "mandatory": true,
+      "tests": [
+        "T-R2-1"
+      ]
+    },
+    {
+      "description": "5 one-click ecosystem exporters: SKILL.md, ICM CONTEXT.md, Google AI Studio Bundle, JSON Schema, and runnable nbformat 4 Google Colab Eval + Loop .ipynb notebook.",
+      "id": "R3",
+      "mandatory": true,
+      "tests": [
+        "T-R3-1"
+      ]
+    },
+    {
+      "description": "Deterministic assertion engine and BYOK @google/genai Interactions API Eval & Bounded Custom Looping Engine (Output Repair Loop, Eval-Driven Prompt Optimizer Loop, Custom Multi-Stage Pipeline Loop) with maxIterations cap, early-stop on pass, abort support, and iteration trace.",
+      "id": "R4",
+      "mandatory": true,
+      "tests": [
+        "T-R4-1",
+        "T-R4-2"
+      ]
+    },
+    {
+      "description": "Vite + React 19 + TypeScript dual-depth Context, Eval & Looping Studio UI with dark/light theme, live linter, export panel, BYOK eval matrix, custom loop runner, and GitHub Pages build/deploy config.",
+      "id": "R5",
+      "mandatory": true,
+      "tests": [
+        "T-R5-1"
+      ]
+    }
+  ],
+  "revision": 1,
+  "tests": [
+    {
+      "evidence": [
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R1-1: StudioAsset schema, starter presets, localStorage, and JSON round-trip across all 4 modes (3ms)"
+      ],
+      "id": "T-R1-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R2-1: 8-rule 2026 Context-Engineering Linter scores strong, weak, legacy, and secret-leaking assets (1ms)"
+      ],
+      "id": "T-R2-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R3-1: all 5 exporters generate valid outputs and Colab .ipynb parses as valid nbformat 4 without secrets (2ms)"
+      ],
+      "id": "T-R3-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R4-1: deterministic assertions and side-by-side model eval matrix score accurately (1ms)"
+      ],
+      "id": "T-R4-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R4-2: all 3 bounded custom loops enforce maxIterations, early-stop on pass, abort, and trace (2ms)"
+      ],
+      "id": "T-R4-2",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "npm --prefix /home/thomas/dev/hellaprompter run build -> tsc --noEmit (0 errors) + vite build (50 modules transformed, built dist/index.html + assets in 1.32s)"
+      ],
+      "id": "T-R5-1",
+      "status": "passed"
+    }
+  ],
+  "version": "0.2"
+}

@@ -8,14 +8,15 @@
   "modules": [
     {
       "dependencies": [],
-      "id": "M-principles",
+      "id": "M-schema",
       "invariants": [
-        "Zero external dependencies; runs 100% offline",
-        "All 10 HellaPrompter principles scored deterministically 0..100"
+        "Supports all 4 AssetMode values with starter presets",
+        "Clamps loop maxIterations strictly to 1..5"
       ],
       "paths": [
-        "src/hellaprompter/__init__.py",
-        "src/hellaprompter/principles.py"
+        "src/core/types.ts",
+        "src/core/presets.ts",
+        "src/core/storage.ts"
       ],
       "requirements": [
         "R1"
@@ -23,15 +24,15 @@
     },
     {
       "dependencies": [
-        "M-principles"
+        "M-schema"
       ],
-      "id": "M-workbench",
+      "id": "M-linter",
       "invariants": [
-        "Uses current google-genai Interactions API with gemini-4-hydrogen default",
-        "Never hardcodes API keys; reads Colab Secrets or GEMINI_API_KEY env var"
+        "8 deterministic rules run 100% offline",
+        "Secret or deprecated model triggers critical blocker cap"
       ],
       "paths": [
-        "src/hellaprompter/workbench.py"
+        "src/core/linter.ts"
       ],
       "requirements": [
         "R2"
@@ -39,49 +40,108 @@
     },
     {
       "dependencies": [
-        "M-principles",
-        "M-workbench"
+        "M-schema"
       ],
-      "id": "M-notebook",
+      "id": "M-exporters",
       "invariants": [
-        "Valid nbformat 4 JSON with valid Python AST in every code cell",
-        "Zero hardcoded API keys or deprecated SDK/model references"
+        "Generates valid nbformat 4 Colab .ipynb without hardcoded secrets or deprecated SDKs",
+        "Produces valid SKILL.md frontmatter and ICM CONTEXT.md stage headings"
       ],
       "paths": [
-        "notebooks/hellaprompter_workbench.ipynb",
-        "prompts/system-rewriter.md"
+        "src/core/exporters.ts"
       ],
       "requirements": [
         "R3"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-schema",
+        "M-exporters"
+      ],
+      "id": "M-eval",
+      "invariants": [
+        "Uses current @google/genai Interactions API with injectable client for tests",
+        "All 3 custom loops enforce maxIterations cap, early-stop on pass, and AbortSignal"
+      ],
+      "paths": [
+        "src/core/eval.ts",
+        "src/core/loops.ts"
+      ],
+      "requirements": [
+        "R4"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-schema",
+        "M-linter",
+        "M-exporters",
+        "M-eval"
+      ],
+      "id": "M-ui",
+      "invariants": [
+        "Strict TypeScript compiles cleanly and Vite builds static GitHub Pages bundle",
+        "BYOK API key stays in browser sessionStorage only"
+      ],
+      "paths": [
+        "index.html",
+        "src/main.tsx",
+        "src/App.tsx",
+        "src/styles.css",
+        "src/components/Sidebar.tsx",
+        "src/components/EditorPane.tsx",
+        "src/components/LinterPanel.tsx",
+        "src/components/ExportPanel.tsx",
+        "src/components/EvalPanel.tsx",
+        "src/components/LoopPanel.tsx"
+      ],
+      "requirements": [
+        "R5"
       ]
     }
   ],
   "product_id": "hellaprompter",
   "requirements": [
     {
-      "description": "10-principle HellaPrompter prompt auditor and structured prompt composer working 100% offline with zero API keys.",
+      "description": "Canonical StudioAsset schema supporting 4 modern AI asset modes (System Prompt, SKILL.md, ICM CONTEXT.md, JSON Schema), starter presets, and localStorage/JSON workspace persistence.",
       "id": "R1",
       "mandatory": true,
       "tests": [
-        "T-R1-1",
-        "T-R1-2"
+        "T-R1-1"
       ]
     },
     {
-      "description": "Gemini Interactions API wrapper (google-genai client.interactions.create, default gemini-4-hydrogen) for prompt rewriting and A/B comparison plus AI Studio bundle export.",
+      "description": "8-rule 2026 Context-Engineering Linter running 100% offline: scope/token discipline, instruction/data separation, uncertainty policy, verifiable output contract, positive framing, legacy CoT bloat, deprecated models, and secret leak detection.",
       "id": "R2",
       "mandatory": true,
       "tests": [
-        "T-R2-1",
-        "T-R2-2"
+        "T-R2-1"
       ]
     },
     {
-      "description": "Shareable Google Colab notebook (nbformat 4) with Open-in-Colab badge, Colab Secrets lookup, offline auditor cell, composer cell, and Gemini Interactions API rewriter cell.",
+      "description": "5 one-click ecosystem exporters: SKILL.md, ICM CONTEXT.md, Google AI Studio Bundle, JSON Schema, and runnable nbformat 4 Google Colab Eval + Loop .ipynb notebook.",
       "id": "R3",
       "mandatory": true,
       "tests": [
         "T-R3-1"
+      ]
+    },
+    {
+      "description": "Deterministic assertion engine and BYOK @google/genai Interactions API Eval & Bounded Custom Looping Engine (Output Repair Loop, Eval-Driven Prompt Optimizer Loop, Custom Multi-Stage Pipeline Loop) with maxIterations cap, early-stop on pass, abort support, and iteration trace.",
+      "id": "R4",
+      "mandatory": true,
+      "tests": [
+        "T-R4-1",
+        "T-R4-2"
+      ]
+    },
+    {
+      "description": "Vite + React 19 + TypeScript dual-depth Context, Eval & Looping Studio UI with dark/light theme, live linter, export panel, BYOK eval matrix, custom loop runner, and GitHub Pages build/deploy config.",
+      "id": "R5",
+      "mandatory": true,
+      "tests": [
+        "T-R5-1"
       ]
     }
   ],
@@ -89,31 +149,36 @@
   "tests": [
     {
       "evidence": [
-        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R1_1_audit_weak_and_strong_prompts"
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R1-1: StudioAsset schema, starter presets, localStorage, and JSON round-trip across all 4 modes (3ms)"
       ],
       "id": "T-R1-1",
       "status": "passed"
     },
     {
       "evidence": [
-        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R1_2_compose_structured_prompt"
+        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R2-1: 8-rule 2026 Context-Engineering Linter scores strong, weak, legacy, and secret-leaking assets (1ms)"
       ],
-      "id": "T-R1-2",
+      "id": "T-R2-1",
       "status": "passed"
     },
     {
       "evidence": [],
-      "id": "T-R2-1",
-      "status": "not-run"
-    },
-    {
-      "evidence": [],
-      "id": "T-R2-2",
-      "status": "not-run"
-    },
-    {
-      "evidence": [],
       "id": "T-R3-1",
+      "status": "not-run"
+    },
+    {
+      "evidence": [],
+      "id": "T-R4-1",
+      "status": "not-run"
+    },
+    {
+      "evidence": [],
+      "id": "T-R4-2",
+      "status": "not-run"
+    },
+    {
+      "evidence": [],
+      "id": "T-R5-1",
       "status": "not-run"
     }
   ],
