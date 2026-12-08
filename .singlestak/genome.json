@@ -1,0 +1,151 @@
+{
+  "change_history": [
+    "initial: genome created from intent",
+    "r2-20261208T085553Z-17f54dad25bb: HellaPrompter v0.1.0 (Pilot 2, T2 Colab + Gemini Interactions API workbench): 3 modules, 5/5 tests pass."
+  ],
+  "checkpoint": "r2-20261208T085553Z-17f54dad25bb",
+  "decisions": [],
+  "dependencies": [],
+  "hashes": [
+    {
+      "path": "notebooks/hellaprompter_workbench.ipynb",
+      "sha256": "61927f92db682d981dd70f690fdaecb234d13d3d23874364548e9ed37ebdf3dd"
+    },
+    {
+      "path": "prompts/system-rewriter.md",
+      "sha256": "1e77b65382f9e9b7bfe535906a207896adc24d8723005be630dbcac723372c60"
+    },
+    {
+      "path": "src/hellaprompter/__init__.py",
+      "sha256": "917102f1cbe0a6a8d8060fb98130f97104b4a0247e02630b6d5a42746a4f415c"
+    },
+    {
+      "path": "src/hellaprompter/principles.py",
+      "sha256": "a73fecaa7226be2858a6aefceec077ccb03b6f6c510ad89a816cd51b6afdb772"
+    },
+    {
+      "path": "src/hellaprompter/workbench.py",
+      "sha256": "515897f0d05de938466c1199c32ccaf4cced1fb79b6e4fdf23cd7ed4e0e58ee9"
+    }
+  ],
+  "modules": [
+    {
+      "dependencies": [],
+      "id": "M-principles",
+      "invariants": [
+        "Zero external dependencies; runs 100% offline",
+        "All 10 HellaPrompter principles scored deterministically 0..100"
+      ],
+      "paths": [
+        "src/hellaprompter/__init__.py",
+        "src/hellaprompter/principles.py"
+      ],
+      "requirements": [
+        "R1"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-principles"
+      ],
+      "id": "M-workbench",
+      "invariants": [
+        "Uses current google-genai Interactions API with gemini-4-hydrogen default",
+        "Never hardcodes API keys; reads Colab Secrets or GEMINI_API_KEY env var"
+      ],
+      "paths": [
+        "src/hellaprompter/workbench.py"
+      ],
+      "requirements": [
+        "R2"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-principles",
+        "M-workbench"
+      ],
+      "id": "M-notebook",
+      "invariants": [
+        "Valid nbformat 4 JSON with valid Python AST in every code cell",
+        "Zero hardcoded API keys or deprecated SDK/model references"
+      ],
+      "paths": [
+        "notebooks/hellaprompter_workbench.ipynb",
+        "prompts/system-rewriter.md"
+      ],
+      "requirements": [
+        "R3"
+      ]
+    }
+  ],
+  "parent_checkpoint": "initial",
+  "product_id": "hellaprompter",
+  "requirements": [
+    {
+      "description": "10-principle HellaPrompter prompt auditor and structured prompt composer working 100% offline with zero API keys.",
+      "id": "R1",
+      "mandatory": true,
+      "tests": [
+        "T-R1-1",
+        "T-R1-2"
+      ]
+    },
+    {
+      "description": "Gemini Interactions API wrapper (google-genai client.interactions.create, default gemini-4-hydrogen) for prompt rewriting and A/B comparison plus AI Studio bundle export.",
+      "id": "R2",
+      "mandatory": true,
+      "tests": [
+        "T-R2-1",
+        "T-R2-2"
+      ]
+    },
+    {
+      "description": "Shareable Google Colab notebook (nbformat 4) with Open-in-Colab badge, Colab Secrets lookup, offline auditor cell, composer cell, and Gemini Interactions API rewriter cell.",
+      "id": "R3",
+      "mandatory": true,
+      "tests": [
+        "T-R3-1"
+      ]
+    }
+  ],
+  "revision": 2,
+  "tests": [
+    {
+      "evidence": [
+        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R1_1_audit_weak_and_strong_prompts"
+      ],
+      "id": "T-R1-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R1_2_compose_structured_prompt"
+      ],
+      "id": "T-R1-2",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R2_1_gemini_interactions_rewrite_and_compare"
+      ],
+      "id": "T-R2-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R2_2_aistudio_bundle_export_no_secrets"
+      ],
+      "id": "T-R2-2",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "python3 -m unittest discover -s /home/thomas/dev/hellaprompter/tests -v -> ok test_T_R3_1_colab_notebook_valid_nbformat_ast_and_hygiene"
+      ],
+      "id": "T-R3-1",
+      "status": "passed"
+    }
+  ],
+  "version": "0.3"
+}

@@ -1,0 +1,7 @@
+{
+  "T-R1-1": "auditing weak and strong prompts scores all 10 principles, flags negative-framing patterns, and returns actionable suggestions",
+  "T-R1-2": "composing a structured prompt from persona, context, steps, examples, and output format produces a clean reusable prompt",
+  "T-R2-1": "rewriting and comparing prompts invoke client.interactions.create with current Gemini 4 model and system_instruction and return structured results",
+  "T-R2-2": "exporting an AI Studio prompt bundle produces a valid system instruction and user prompt template without hardcoded secrets",
+  "T-R3-1": "notebook JSON parses as valid nbformat 4, every Python code cell passes AST syntax check, and zero hardcoded API keys or legacy deprecated SDKs exist"
+}

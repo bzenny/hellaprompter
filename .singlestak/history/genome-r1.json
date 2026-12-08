@@ -1,0 +1,117 @@
+{
+  "change_history": [
+    "initial: genome created from intent"
+  ],
+  "checkpoint": "initial",
+  "decisions": [],
+  "dependencies": [],
+  "modules": [
+    {
+      "dependencies": [],
+      "id": "M-principles",
+      "invariants": [
+        "Zero external dependencies; runs 100% offline",
+        "All 10 HellaPrompter principles scored deterministically 0..100"
+      ],
+      "paths": [
+        "src/hellaprompter/__init__.py",
+        "src/hellaprompter/principles.py"
+      ],
+      "requirements": [
+        "R1"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-principles"
+      ],
+      "id": "M-workbench",
+      "invariants": [
+        "Uses current google-genai Interactions API with gemini-4-hydrogen default",
+        "Never hardcodes API keys; reads Colab Secrets or GEMINI_API_KEY env var"
+      ],
+      "paths": [
+        "src/hellaprompter/workbench.py"
+      ],
+      "requirements": [
+        "R2"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-principles",
+        "M-workbench"
+      ],
+      "id": "M-notebook",
+      "invariants": [
+        "Valid nbformat 4 JSON with valid Python AST in every code cell",
+        "Zero hardcoded API keys or deprecated SDK/model references"
+      ],
+      "paths": [
+        "notebooks/hellaprompter_workbench.ipynb",
+        "prompts/system-rewriter.md"
+      ],
+      "requirements": [
+        "R3"
+      ]
+    }
+  ],
+  "product_id": "hellaprompter",
+  "requirements": [
+    {
+      "description": "10-principle HellaPrompter prompt auditor and structured prompt composer working 100% offline with zero API keys.",
+      "id": "R1",
+      "mandatory": true,
+      "tests": [
+        "T-R1-1",
+        "T-R1-2"
+      ]
+    },
+    {
+      "description": "Gemini Interactions API wrapper (google-genai client.interactions.create, default gemini-4-hydrogen) for prompt rewriting and A/B comparison plus AI Studio bundle export.",
+      "id": "R2",
+      "mandatory": true,
+      "tests": [
+        "T-R2-1",
+        "T-R2-2"
+      ]
+    },
+    {
+      "description": "Shareable Google Colab notebook (nbformat 4) with Open-in-Colab badge, Colab Secrets lookup, offline auditor cell, composer cell, and Gemini Interactions API rewriter cell.",
+      "id": "R3",
+      "mandatory": true,
+      "tests": [
+        "T-R3-1"
+      ]
+    }
+  ],
+  "revision": 1,
+  "tests": [
+    {
+      "evidence": [],
+      "id": "T-R1-1",
+      "status": "not-run"
+    },
+    {
+      "evidence": [],
+      "id": "T-R1-2",
+      "status": "not-run"
+    },
+    {
+      "evidence": [],
+      "id": "T-R2-1",
+      "status": "not-run"
+    },
+    {
+      "evidence": [],
+      "id": "T-R2-2",
+      "status": "not-run"
+    },
+    {
+      "evidence": [],
+      "id": "T-R3-1",
+      "status": "not-run"
+    }
+  ],
+  "version": "0.2"
+}

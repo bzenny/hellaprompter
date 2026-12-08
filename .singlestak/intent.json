@@ -1,0 +1,45 @@
+{
+  "authority_ref": "mastersys:PROJECTS/hellaprompter:D-004",
+  "product_id": "hellaprompter",
+  "requirements": [
+    {
+      "capabilities": [
+        "filesystem",
+        "python-unittest"
+      ],
+      "description": "10-principle HellaPrompter prompt auditor and structured prompt composer working 100% offline with zero API keys.",
+      "id": "R1",
+      "tests": [
+        "auditing weak and strong prompts scores all 10 principles, flags negative-framing patterns, and returns actionable suggestions",
+        "composing a structured prompt from persona, context, steps, examples, and output format produces a clean reusable prompt"
+      ]
+    },
+    {
+      "capabilities": [
+        "filesystem",
+        "python-unittest"
+      ],
+      "description": "Gemini Interactions API wrapper (google-genai client.interactions.create, default gemini-4-hydrogen) for prompt rewriting and A/B comparison plus AI Studio bundle export.",
+      "id": "R2",
+      "tests": [
+        "rewriting and comparing prompts invoke client.interactions.create with current Gemini 4 model and system_instruction and return structured results",
+        "exporting an AI Studio prompt bundle produces a valid system instruction and user prompt template without hardcoded secrets"
+      ]
+    },
+    {
+      "capabilities": [
+        "filesystem",
+        "python-unittest"
+      ],
+      "description": "Shareable Google Colab notebook (nbformat 4) with Open-in-Colab badge, Colab Secrets lookup, offline auditor cell, composer cell, and Gemini Interactions API rewriter cell.",
+      "id": "R3",
+      "tests": [
+        "notebook JSON parses as valid nbformat 4, every Python code cell passes AST syntax check, and zero hardcoded API keys or legacy deprecated SDKs exist"
+      ]
+    }
+  ],
+  "verified_capabilities": [
+    "filesystem",
+    "python-unittest"
+  ]
+}
