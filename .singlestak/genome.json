@@ -1,9 +1,10 @@
 {
   "change_history": [
     "initial: genome created from intent",
-    "r2-20261208T091119Z-6159ee67d612: HellaPrompter v0.2.0-alpha (Vite + React 19 + TypeScript Context, Eval & Looping Studio): 5 modules, 5/5 Vitest pass, tsc 0 errors, vite build ok."
+    "r2-20261208T091119Z-6159ee67d612: HellaPrompter v0.2.0-alpha (Vite + React 19 + TypeScript Context, Eval & Looping Studio): 5 modules, 5/5 Vitest pass, tsc 0 errors, vite build ok.",
+    "r3-20261210T005507Z-8439e05163fa: Reorientation M-ui: Lovable-style two-pane glassmorphic Studio + interactive Three.js 3D Context & Loop Canvas (M-schema, M-linter, M-exporters, M-eval untouched). 6/6 Vitest + tsc + vite build pass."
   ],
-  "checkpoint": "r2-20261208T091119Z-6159ee67d612",
+  "checkpoint": "r3-20261210T005507Z-8439e05163fa",
   "decisions": [],
   "dependencies": [],
   "hashes": [
@@ -13,11 +14,11 @@
     },
     {
       "path": "src/App.tsx",
-      "sha256": "32d9ca3385888b95d12528ca8483b31a6f904d20664f1907a06eef7735e55c9e"
+      "sha256": "d93470a9ad52d44ba6c7aac289df74a05fb30f0ff001798a27d8561848ce1fcc"
     },
     {
       "path": "src/components/EditorPane.tsx",
-      "sha256": "a9f9b2f2b9e9245907fd4deb126dc24e8a49adf48f7fd71453a58437d5b6100e"
+      "sha256": "e214a5b46c5ef270dc020979ec49c848f231c5460da94b256283cbe166921ca6"
     },
     {
       "path": "src/components/EvalPanel.tsx",
@@ -73,7 +74,7 @@
     },
     {
       "path": "src/styles.css",
-      "sha256": "69efc43dc932a50e78bd7da86abcfbe23052a3df0c3106f2e78f9a401a9462c4"
+      "sha256": "b72dd7552197d7a8c7a205c24ed8c445e773a7381d4f3f24c7be03abec2b2a5c"
     }
   ],
   "modules": [
@@ -172,7 +173,7 @@
       ]
     }
   ],
-  "parent_checkpoint": "initial",
+  "parent_checkpoint": "r2-20261208T091119Z-6159ee67d612",
   "product_id": "hellaprompter",
   "requirements": [
     {
@@ -217,46 +218,46 @@
       ]
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "tests": [
     {
       "evidence": [
-        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R1-1: StudioAsset schema, starter presets, localStorage, and JSON round-trip across all 4 modes (3ms)"
+        "Reorientation rerun 2026-12-10: npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R1-1 (3ms)"
       ],
       "id": "T-R1-1",
       "status": "passed"
     },
     {
       "evidence": [
-        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R2-1: 8-rule 2026 Context-Engineering Linter scores strong, weak, legacy, and secret-leaking assets (1ms)"
+        "Reorientation rerun 2026-12-10: npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R2-1 (1ms)"
       ],
       "id": "T-R2-1",
       "status": "passed"
     },
     {
       "evidence": [
-        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R3-1: all 5 exporters generate valid outputs and Colab .ipynb parses as valid nbformat 4 without secrets (2ms)"
+        "Reorientation rerun 2026-12-10: npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R3-1 (2ms)"
       ],
       "id": "T-R3-1",
       "status": "passed"
     },
     {
       "evidence": [
-        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R4-1: deterministic assertions and side-by-side model eval matrix score accurately (1ms)"
+        "Reorientation rerun 2026-12-10: npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R4-1 (1ms)"
       ],
       "id": "T-R4-1",
       "status": "passed"
     },
     {
       "evidence": [
-        "npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R4-2: all 3 bounded custom loops enforce maxIterations, early-stop on pass, abort, and trace (2ms)"
+        "Reorientation rerun 2026-12-10: npm --prefix /home/thomas/dev/hellaprompter test -> PASS T-R4-2 (2ms)"
       ],
       "id": "T-R4-2",
       "status": "passed"
     },
     {
       "evidence": [
-        "npm --prefix /home/thomas/dev/hellaprompter run build -> tsc --noEmit (0 errors) + vite build (50 modules transformed, built dist/index.html + assets in 1.32s)"
+        "Reorientation rerun 2026-12-10: vitest run 6/6 pass (incl. T-R5-1b Three.js sceneGraph) + tsc --noEmit (0 errors) + vite build (54 modules, dist/ built in 1.82s)"
       ],
       "id": "T-R5-1",
       "status": "passed"

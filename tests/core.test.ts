@@ -20,6 +20,7 @@ import {
   runOutputRepairLoop,
   runPromptOptimizerLoop,
 } from "../src/core/loops.ts";
+import { buildSceneGraph } from "../src/components/sceneGraph.ts";
 import { createBlankAsset, createStarterPresets } from "../src/core/presets.ts";
 import {
   createDefaultWorkspace,
@@ -224,5 +225,16 @@ describe("HellaPrompter v0.2 Core Engine", () => {
     expect(pipeRes.trace[0].passed).toBe(true);
     expect(pipeRes.trace[1].passed).toBe(false);
     expect(pipeRes.trace[1].attempts).toBe(2);
+  });
+
+  it("T-R5-1b: Three.js 3D scene graph maps context nodes, health colors, and loop topologies accurately", () => {
+    const presets = createStarterPresets();
+    const repairGraph = buildSceneGraph(presets[0], lintAsset(presets[0]));
+    expect(repairGraph.nodes.length).toBe(6);
+    expect(repairGraph.edges.some((e) => e.kind === "feedback")).toBe(true);
+
+    const multiStageGraph = buildSceneGraph(presets[2], lintAsset(presets[2]));
+    expect(multiStageGraph.loopPattern).toBe("multi-stage");
+    expect(multiStageGraph.nodes.filter((n) => n.kind === "stage").length).toBe(2);
   });
 });

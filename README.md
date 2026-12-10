@@ -5,6 +5,7 @@ A modern, browser-native **Context Engineering, Eval & Customized Looping Studio
 > Looking for the original `v0.1.0` Python/Colab 10-principle baseline? It is permanently preserved at Git tag [`v0.1.0`](https://github.com/bzenny/hellaprompter/releases/tag/v0.1.0).
 
 ## What's Inside (`v0.2`)
+- **Lovable-Style Two-Pane Studio + Interactive Three.js 3D Canvas:** Calm glassmorphic left composer (section pills, slide-over workspace drawer, bottom action dock) paired with a spacious right stage featuring a live **Three.js WebGL 3D Context & Loop Visualizer** (health-colored crystalline nodes, animated loop energy orbs, drag-to-orbit camera, click-a-node to jump straight to editing that section).
 - **4 Modern Context Authoring Modes:**
   1. **System Prompt / AI Studio Spec**
   2. **Agent Skill (`SKILL.md`)** with YAML frontmatter (Antigravity / Claude ready)
